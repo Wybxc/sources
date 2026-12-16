@@ -2,12 +2,13 @@ name: Build source list
 on:
   push:
     branches:
-      - main
+      - deploy
     paths:
       - "sources/**"
       - "templates/**"
       - ".github/actions/install-aidoku-cli/**"
       - ".github/workflows/build.yaml"
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}
@@ -61,7 +62,7 @@ jobs:
 
       - name: Deploy to GitHub Pages
         uses: JamesIves/github-pages-deploy-action@v4.7.2
-        if: ${{ github.ref == 'refs/heads/main' }}
+        if: ${{ github.ref == 'refs/heads/deploy' }}
         with:
           branch: gh-pages
           folder: public
